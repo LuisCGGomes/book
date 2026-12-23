@@ -1,14 +1,16 @@
-package com.example.demo.book;
+package com.example.demo.book.entity;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 @Entity
 @Table(name = "books")
 @Getter
 @Setter
-public class BookEntity {
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Book {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
