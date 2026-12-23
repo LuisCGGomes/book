@@ -1,15 +1,10 @@
 package com.example.demo.book.dto;
 
-import lombok.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
-public class BookRequest {
-    private String title;
-    private String author;
-    private String isbn;
-    private Integer publishYear;
-}
+public record BookRequest (
+        @NotBlank String title,
+        @NotBlank String author,
+        @NotBlank String isbn,
+        @NotNull Integer publishYear) {}
