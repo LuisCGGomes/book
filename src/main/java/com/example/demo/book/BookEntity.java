@@ -1,27 +1,28 @@
 package com.example.demo.book;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
-
-import java.util.Date;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
 @Table(name = "books")
+@Getter
+@Setter
 public class BookEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private int id;
+    private Long id;
 
-    @NotNull
+    @Column(nullable = false)
     private String title;
 
-    @NotNull
+    @Column(nullable = false)
     private String author;
 
-    @NotNull
+    @Column(unique = true, nullable = false)
     private String isbn;
 
-    @NotNull
-    private Date publishYear;
+    @Column(nullable = false)
+    private Integer publishYear;
 }
